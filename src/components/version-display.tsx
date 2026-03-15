@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import logo from "@/assets/app-icon.png";
-import { APP_NAME, APP_DESCRIPTION } from "@/shared/constants";
 import { cn } from "@/lib/utils";
+import { APP_DESCRIPTION, APP_NAME } from "@/shared/constants";
 
 import { Button } from "./ui/button";
 import { Dialog, DialogContent } from "./ui/dialog";
@@ -131,7 +131,7 @@ export function VersionDisplay({ className }: VersionDisplayProps) {
         );
       case UpdateStatus.LATEST:
         return (
-          <div className="text-center">You're running the latest version</div>
+          <div className="text-center">You&apos;re running the latest version</div>
         );
       case UpdateStatus.ERROR:
         return (
@@ -165,7 +165,7 @@ export function VersionDisplay({ className }: VersionDisplayProps) {
         <DialogContent className="w-[280px] rounded-xl bg-background backdrop-blur-sm [&>button]:text-foreground [&>button]:cursor-pointer [&>button:hover]:text-foreground/80">
           <div className="flex flex-col items-center gap-4 py-4">
             { }
-            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+            <div className="w-20 h-20 bg-linear-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
               <img src={logo} alt={APP_NAME} className="w-full h-full object-contain" />
             </div>
 

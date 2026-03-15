@@ -1,7 +1,7 @@
-// import './app.css';
-
+import { invoke } from "@tauri-apps/api/core";
 import { ThemeProvider } from 'next-themes';
-import { BrowserRouter, Route,Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { Toaster } from "@/components/ui/sonner"
 
@@ -11,6 +11,14 @@ import Empty from './pages/empty';
 import Home from './pages/home';
 
 function App() {
+  async function bootstrap() {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await invoke("close_splashscreen");
+  }
+
+  useEffect(() => {
+    bootstrap();
+  }, []);
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

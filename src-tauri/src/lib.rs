@@ -6,8 +6,15 @@ use tauri::{Emitter, Manager};
 struct OpenedFilePath(Mutex<Option<String>>);
 
 #[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
+fn close_splashscreen(app: tauri::AppHandle) {
+    if let Some(splash) = app.get_webview_window("splashscreen") {
+        let _ = splash.close();
+    }
+
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.show();
+        let _ = main.set_focus();
+    }
 }
 
 #[tauri::command]
@@ -92,7 +99,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            greet,
+            close_splashscreen,
             get_opened_file_path,
             toggle_devtools,
             open_devtools,

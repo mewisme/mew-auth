@@ -1,5 +1,6 @@
-import { Home,PackageOpen } from "lucide-react";
+import { Home, PackageOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+
 import { AppLayout } from "@/components/app-layout";
 import { Button } from "@/components/ui/button";
 

@@ -1,7 +1,9 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
-import { ExternalLink,Github } from 'lucide-react';
-import { VersionDisplay } from './version-display';
+import { ExternalLink, Github } from 'lucide-react';
+
 import { APP_GITHUB_URL, APP_WEBSITE_URL } from '@/shared/constants';
+
+import { VersionDisplay } from './version-display';
 
 export function Footer() {
   const openLink = async (url: string) => {
@@ -9,9 +11,9 @@ export function Footer() {
   };
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 h-8 flex items-center justify-center gap-4 bg-background backdrop-blur-sm border-t border-muted-foreground/30 text-xs text-muted-foreground z-[9998]">
+    <footer className="fixed bottom-0 left-0 right-0 h-8 flex items-center justify-center gap-4 bg-background backdrop-blur-sm border-t border-muted-foreground/30 text-xs text-muted-foreground z-9998">
       <VersionDisplay />
-      
+
       <span className="text-muted-foreground/50">•</span>
 
       <a
