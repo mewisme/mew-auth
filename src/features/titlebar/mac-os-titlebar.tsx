@@ -1,5 +1,5 @@
-import { TitlebarContainer } from './titlebar-container';
 import { MacOSButtons } from './mac-os-buttons';
+import { TitlebarContainer } from './titlebar-container';
 
 export function MacOSTitlebar() {
   return (

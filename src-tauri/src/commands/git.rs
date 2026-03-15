@@ -1,5 +1,5 @@
-use tauri::command;
 use std::process::Command;
+use tauri::command;
 
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
@@ -12,34 +12,33 @@ pub fn get_current_branch(working_dir: String) -> Result<String, String> {
     let mut cmd = Command::new("git");
     cmd.current_dir(&working_dir)
         .args(["branch", "--show-current"]);
-    
+
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
-    
-    let output = cmd.output()
+
+    let output = cmd
+        .output()
         .map_err(|e| format!("Failed to execute git command: {}", e))?;
 
     if !output.status.success() {
         return Err(String::from_utf8_lossy(&output.stderr).to_string());
     }
 
-    let branch = String::from_utf8_lossy(&output.stdout)
-        .trim()
-        .to_string();
-    
+    let branch = String::from_utf8_lossy(&output.stdout).trim().to_string();
+
     Ok(branch)
 }
 
 #[command]
 pub fn get_all_branches(working_dir: String) -> Result<Vec<String>, String> {
     let mut cmd = Command::new("git");
-    cmd.current_dir(&working_dir)
-        .args(["branch", "--list"]);
-    
+    cmd.current_dir(&working_dir).args(["branch", "--list"]);
+
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
-    
-    let output = cmd.output()
+
+    let output = cmd
+        .output()
         .map_err(|e| format!("Failed to execute git command: {}", e))?;
 
     if !output.status.success() {
@@ -54,20 +53,20 @@ pub fn get_all_branches(working_dir: String) -> Result<Vec<String>, String> {
         })
         .filter(|line| !line.is_empty())
         .collect();
-    
+
     Ok(branches)
 }
 
 #[command]
 pub fn switch_branch(working_dir: String, branch: String) -> Result<String, String> {
     let mut cmd = Command::new("git");
-    cmd.current_dir(&working_dir)
-        .args(["checkout", &branch]);
-    
+    cmd.current_dir(&working_dir).args(["checkout", &branch]);
+
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
-    
-    let output = cmd.output()
+
+    let output = cmd
+        .output()
         .map_err(|e| format!("Failed to execute git command: {}", e))?;
 
     if !output.status.success() {
@@ -78,15 +77,18 @@ pub fn switch_branch(working_dir: String, branch: String) -> Result<String, Stri
 }
 
 #[command]
-pub fn get_git_status(working_dir: String) -> Result<std::collections::HashMap<String, String>, String> {
+pub fn get_git_status(
+    working_dir: String,
+) -> Result<std::collections::HashMap<String, String>, String> {
     let mut cmd = Command::new("git");
     cmd.current_dir(&working_dir)
         .args(["status", "--short", "--porcelain"]);
-    
+
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
-    
-    let output = cmd.output()
+
+    let output = cmd
+        .output()
         .map_err(|e| format!("Failed to execute git command: {}", e))?;
 
     if !output.status.success() {
@@ -94,24 +96,24 @@ pub fn get_git_status(working_dir: String) -> Result<std::collections::HashMap<S
     }
 
     let mut status_map = std::collections::HashMap::new();
-    
+
     for line in String::from_utf8_lossy(&output.stdout).lines() {
         if line.len() < 4 {
             continue;
         }
-        
+
         // Git status format: XY filename
         // X = index status, Y = working tree status
         let status_code = &line[0..2];
         let relative_path = line[3..].trim();
-        
+
         // Convert relative path to absolute path
         let absolute_path = if working_dir.ends_with('/') {
             format!("{}{}", working_dir, relative_path)
         } else {
             format!("{}/{}", working_dir, relative_path)
         };
-        
+
         // Determine the status based on the code
         let status = match status_code.trim() {
             "M" | " M" | "MM" => "modified",
@@ -122,23 +124,23 @@ pub fn get_git_status(working_dir: String) -> Result<std::collections::HashMap<S
             "??" => "untracked",
             _ => "unknown",
         };
-        
+
         status_map.insert(absolute_path, status.to_string());
     }
-    
+
     Ok(status_map)
 }
 
 #[command]
 pub fn git_pull(working_dir: String) -> Result<String, String> {
     let mut cmd = Command::new("git");
-    cmd.current_dir(&working_dir)
-        .args(["pull"]);
-    
+    cmd.current_dir(&working_dir).args(["pull"]);
+
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
-    
-    let output = cmd.output()
+
+    let output = cmd
+        .output()
         .map_err(|e| format!("Failed to execute git command: {}", e))?;
 
     // Combine stdout and stderr for complete output

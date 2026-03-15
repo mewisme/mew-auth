@@ -1,10 +1,11 @@
-import { Button } from "@/components/ui/button";
-import { PackageOpen, Home } from "lucide-react";
+import { Home,PackageOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { AppLayout } from "@/components/app-layout";
+import { Button } from "@/components/ui/button";
 
 export default function Empty() {
   return (
-    <div className="h-[calc(100vh-64px)] flex items-center justify-center p-4">
+    <AppLayout>
       <div className="max-w-[400px] w-full px-6">
         <div className="flex flex-col items-center text-center space-y-4">
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
@@ -27,6 +28,6 @@ export default function Empty() {
           </Link>
         </div>
       </div>
-    </div>
+    </AppLayout>
   );
 }

@@ -1,6 +1,7 @@
-import React from 'react';
-import { Button } from './ui/button';
 import { RefreshCw } from 'lucide-react';
+import React from 'react';
+
+import { Button } from './ui/button';
 
 interface Props {
   children: React.ReactNode;

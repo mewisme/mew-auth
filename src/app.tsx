@@ -1,13 +1,14 @@
 // import './app.css';
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from 'next-themes';
-import { Toaster } from "@/components/ui/sonner"
-import Home from './pages/home';
-import { Layout } from './components/layout';
-import Empty from './pages/empty';
-import { Titlebar } from './features/titlebar';
+import { BrowserRouter, Route,Routes } from 'react-router-dom';
 
+import { Toaster } from "@/components/ui/sonner"
+
+import { Layout } from './components/layout';
+import { Titlebar } from './features/titlebar';
+import Empty from './pages/empty';
+import Home from './pages/home';
 
 function App() {
 

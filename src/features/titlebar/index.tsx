@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
 import { platform } from '@tauri-apps/plugin-os';
-import { WindowsTitlebar } from './windows-titlebar';
+import { useEffect, useState } from 'react';
+
 import { MacOSTitlebar } from './mac-os-titlebar';
+import { WindowsTitlebar } from './windows-titlebar';
 
 export function Titlebar() {
   const [currentPlatform, setCurrentPlatform] = useState<string>('');
